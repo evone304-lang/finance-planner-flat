@@ -3,90 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>消費的隱形價格</title>
+<title>換機划算嗎?電信綁約 vs. 買空機</title>
 <style>
-:root{--bg:#fbf7f2;--card:#fff;--tx:#2b211a;--mu:#7a6a5f;--ac:#d9622b;--ac2:#fde9dc;--bd:#eadfd5;--ok:#2f8f5b;--bad:#c0392b}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1511;--card:#271e18;--tx:#f3ebe4;--mu:#b3a396;--ac:#f08a57;--ac2:#3a2519;--bd:#3b2e25;--ok:#5bc58a;--bad:#ef6b5b;color-scheme:dark}}
+:root{--bg:#f4f7fb;--card:#fff;--tx:#1b2433;--mu:#66738a;--ac:#2563eb;--ac2:#e3ecfd;--bd:#dde4ef;--ok:#17855a;--bad:#c0392b;--wr:#b7791f}
+@media (prefers-color-scheme:dark){:root{--bg:#10151f;--card:#18202e;--tx:#e8edf6;--mu:#9aa8bf;--ac:#6c9bff;--ac2:#1d2c4a;--bd:#2a3548;--ok:#4fcf9b;--bad:#ef6b5b;--wr:#e0a94a;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:26px;margin:0 0 4px}.sub{color:var(--mu);margin:0 0 16px}
+h1{font-size:25px;margin:0 0 4px}.sub{color:var(--mu);margin:0 0 16px}
 .grid{display:grid;grid-template-columns:330px 1fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}
 .card h2{font-size:15px;margin:0 0 10px;color:var(--mu)}
 label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}
-input[type=text],input[type=number]{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=number]{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}.chip:hover{border-color:var(--ac);color:var(--ac)}
-.hero{background:var(--ac2);border-radius:12px;padding:16px;border-left:6px solid var(--ac)}.hero b{font-size:28px;color:var(--ac)}
+.hero{border-radius:12px;padding:16px;border-left:6px solid var(--c)}.hero b.big{font-size:28px;color:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.plan{border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:13px}.plan b{font-size:18px;display:block}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
-.kpi{border:1px solid var(--bd);border-radius:10px;padding:10px}.kpi small{color:var(--mu);display:block;font-size:12px}.kpi b{font-size:17px}.kpi i{font-style:normal;font-size:11px;color:var(--ac)}
+.kpi{border:1px solid var(--bd);border-radius:10px;padding:10px}.kpi small{color:var(--mu);display:block;font-size:12px}.kpi b{font-size:17px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}.steps div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:13px}.steps b{display:block}
 summary{cursor:pointer;font-weight:700;font-size:16px}svg{width:100%;height:auto;display:block}.note{font-size:12px;color:var(--mu)}
-.f{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mu);line-height:1.8}input[type=range]{width:100%;accent-color:var(--ac)}
+.f{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mu);line-height:1.8}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>🧋 消費的隱形價格</h1>
-<p class="sub">每一筆小花費,如果改拿去投資,幾年後值多少?算出它的「機會成本」,看見帳單看不到的真實價格。</p>
+<h1>📱 換機划算嗎?電信綁約 vs. 買空機</h1>
+<p class="sub">比較「綁約換新機」和「買空機 + 維持原方案」,把價差、時間價值與隱含利率一次算清楚。</p>
 <div class="card"><details open><summary>📖 第一次來?30 秒學會怎麼用</summary>
-<div class="steps"><div><b>1️⃣ 選一個消費習慣</b>點手搖飲、訂閱、外送、手機綁約,或自己輸入金額。</div><div><b>2️⃣ 設定時間與假設</b>想看幾年?如果這筆錢拿去投資,年報酬率多少?東西每年漲價多少?</div><div><b>3️⃣ 看真實價格</b>右邊會顯示含機會成本的總價、是帳面支出的幾倍,以及能換成幾份你設定的目標。</div><div><b>4️⃣ 拉一拉「少花」</b>只少花一部分,看長期差多少,再看要達成目標每月需省多少。</div></div>
-<div class="steps"><div><b>FV 未來值</b>今天投入的錢,未來會長成多少。</div><div><b>PV 現值</b>未來要付的錢,折成今天的價值。</div><div><b>PMT 每期金額</b>每個月固定花出去(或存下來)的錢。</div><div><b>機會成本</b>花掉這筆錢,同時放棄的「拿去投資」的收益。</div></div></details></div>
+<div class="steps"><div><b>1️⃣ 填方案 A:綁約</b>新方案(含手機)每月多少、自付款多少、綁約幾個月。</div><div><b>2️⃣ 填方案 B:買空機</b>新手機市價、舊機可折抵(或賣掉)多少、原方案每月多少。</div><div><b>3️⃣ 看結論</b>右邊會告訴你哪個划算、差多少,以及綁約等於用多高的利率在「分期買手機」。</div><div><b>4️⃣ 改一個數字</b>試試把自付款或月租改掉,看損益兩平點怎麼移動。</div></div>
+<div class="steps"><div><b>PV 現值</b>未來每月多付的錢,折成今天的價值,才能和「今天一次付的錢」公平比較。</div><div><b>FV 終值</b>差額如果拿去投資,綁約期滿會變多少。</div><div><b>PMT 每期付款</b>綁約每月比原方案多付的差額,可視為分期還款。</div><div><b>隱含利率</b>把綁約看成借錢買手機,每月多付的錢背後的年利率。</div></div></details></div>
 <div class="grid">
 <div>
-<div class="card"><h2>① 選擇消費習慣</h2><div class="chips" id="chips"></div>
-<label>項目名稱</label><input type="text" id="item">
-<div class="row"><div><label>每次花費(NT$)</label><input type="number" id="unit" min="0"></div><div><label>每月次數</label><input type="number" id="freq" min="0"></div></div>
-<label>一次性消費(NT$,例如手機自付款)</label><input type="number" id="once" min="0"></div>
-<div class="card"><h2>② 時間與假設</h2>
-<div class="row"><div><label>看幾年(整數)</label><input type="number" id="years" min="1" max="50"></div><div><label>投資年報酬率 %</label><input type="number" id="ret" min="0" max="30" step="0.1"></div></div>
-<label>每年漲價率 %(訂閱、物價)</label><input type="number" id="gr" min="0" max="30" step="0.1">
-<div class="row"><div><label>換算目標名稱</label><input type="text" id="goalName"></div><div><label>目標金額(NT$)</label><input type="number" id="goal" min="1"></div></div>
-<p class="note">月複利、月底扣款;漲價每年調整一次。報酬率只是假設。</p></div>
-<div class="card"><h2>③ 如果我少花一點</h2><label>少花 <b id="cutv">30</b>%</label><input type="range" id="cut" min="0" max="100" value="30"><div id="cutOut" class="note" style="font-size:13px"></div></div>
+<div class="card"><h2>① 方案 A:電信綁約(含手機)</h2><div class="chips" id="chips"></div>
+<label>新方案月付(含手機,NT$)</label><input type="number" id="pn" min="0">
+<div class="row"><div><label>自付款(折抵前,NT$)</label><input type="number" id="down" min="0"></div><div><label>綁約折抵舊機(NT$)</label><input type="number" id="tradeA" min="0"></div></div><label>綁約月數</label><input type="number" id="N" min="1" max="60">
+<p class="note">綁約實付現金 = 自付款 − 折抵(最低 0)。若店員報的自付款已扣過折抵,折抵請填 0。</p></div>
+<div class="card"><h2>② 方案 B:買空機 + 原方案</h2>
+<label>新手機市價(NT$)</label><input type="number" id="price" min="0">
+<div class="row"><div><label>買空機時,舊機可賣出(NT$)</label><input type="number" id="trade" min="0"></div><div><label>原方案月付(NT$)</label><input type="number" id="po" min="0"></div></div></div>
+<div class="card"><h2>③ 時間價值假設</h2><label>你的資金年報酬率 %(存款/投資)</label><input type="number" id="ret" min="0" max="30" step="0.1"><p class="note">月複利。示例數字為假設,請用實際方案價格取代。</p></div>
 </div><div id="out"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 // ==CORE==
-function FVa(pm,r,n){return r===0?pm*n:pm*(Math.pow(1+r,n)-1)/r}      // C1
-function FV1(pv,r,n){return pv*Math.pow(1+r,n)}                       // C2
-function growFV(pm,g,r,years){let b=0,booked=0;const ys=[];for(let m=0;m<years*12;m++){const pay=pm*Math.pow(1+g,Math.floor(m/12));b=b*(1+r)+pay;booked+=pay;if((m+1)%12===0)ys.push([booked,b])}return {fv:b,booked,ys}} // C3
-function PVa(pm,r,n){return r===0?pm*n:pm*(1-Math.pow(1+r,-n))/r}    // C4
-function PMTg(T,r,n){return r===0?T/n:T*r/(Math.pow(1+r,n)-1)}       // C5
+function PVa(pm,r,n){return r===0?pm*n:pm*(1-Math.pow(1+r,-n))/r}
+function rateM(F,D,N){if(D<=0||F<=0||D*N<=F)return null;let lo=0,hi=1;for(let i=0;i<200;i++){const m=(lo+hi)/2;PVa(D,m,N)>F?lo=m:hi=m}return (lo+hi)/2}
+function plan(o){const N=o.N,r=o.ret/1200,D=o.pn-o.po,up=o.price-o.trade,dA=Math.max(0,o.down-o.tradeA),F=up-dA;
+ const A=dA+o.pn*N,B=up+o.po*N,c1=A-B,c2=(dA-up)+D*PVa(1,r,N),c3=c2*Math.pow(1+r,N),m=rateM(F,D,N),c4=m===null?null:m*12,c5=up-D*PVa(1,r,N);
+ return {A,B,c1,c2,c3,c4,c5,D,up,F,dA}}
 // ==/CORE==
-const PRE={tea:{item:'手搖飲',unit:60,freq:16,once:0,years:20,ret:5,gr:3,goal:60000,goalName:'一趟日本旅行'},
-sub:{item:'訂閱服務',unit:300,freq:2,once:0,years:10,ret:4,gr:5,goal:30000,goalName:'一台筆電'},
-food:{item:'外送',unit:150,freq:8,once:0,years:10,ret:5,gr:3,goal:60000,goalName:'一趟日本旅行'},
-phone:{item:'手機綁約(多付的月租)',unit:500,freq:1,once:5000,years:3,ret:5,gr:0,goal:60000,goalName:'一趟日本旅行'}};
-const LB={tea:'🧋 手搖飲',sub:'📺 訂閱服務',food:'🍱 外送',phone:'📱 手機綁約'};
-const F=['item','unit','freq','once','years','ret','gr','goal','goalName'];
-const fmt=n=>'NT$ '+Math.round(n).toLocaleString('zh-TW');const v=id=>parseFloat($(id).value)||0;
+const PRE={a:{pn:1599,down:8000,tradeA:3000,N:30,price:30000,trade:3000,po:599,ret:3},b:{pn:1299,down:6000,tradeA:3000,N:30,price:25000,trade:2000,po:499,ret:3},c:{pn:1499,down:10000,tradeA:4000,N:24,price:35000,trade:5000,po:699,ret:2}};
+const LB={a:'📱 範例:綁約偏貴',b:'⚖️ 範例:接近兩平',c:'✅ 範例:綁約划算'};
+const F=['pn','down','tradeA','N','price','trade','po','ret'];
+const fmt=n=>(n<0?'-':'')+'NT$ '+Math.abs(Math.round(n)).toLocaleString('zh-TW');const v=id=>parseFloat($(id).value)||0;
 function calc(){
- const pm=v('unit')*v('freq'),once=v('once'),y=Math.max(1,Math.round(v('years'))),n=y*12,r=v('ret')/1200,g=v('gr')/100,goal=Math.max(1,v('goal'));
- const c1=FVa(pm,r,n),c2=FV1(once,r,n),G=growFV(pm,g,r,y),c3=G.fv,c4=PVa(pm,r,n),c5=PMTg(goal,r,n);
- const booked=G.booked+once,real=c3+c2,mult=booked>0?real/booked:0;
- const cut=v('cut')/100;$('cutv').textContent=Math.round(cut*100);
- $('cutOut').innerHTML=`每月省下 <b>${fmt(pm*cut)}</b>,${y} 年後多出 <b>${fmt(c3*cut)}</b>(約 ${(c3*cut/goal).toFixed(1)} 份「${$('goalName').value||'目標'}」)。`;
- const W=600,H=230,p=38,ymax=Math.max(real,booked)*1.08||1,X=k=>p+(W-p-10)*k/y,Y=a=>H-24-(H-40)*a/ymax;
- const pts=i=>{let d='M'+X(0)+','+Y(once);G.ys.forEach((q,k)=>{d+='L'+X(k+1).toFixed(1)+','+Y(i===0?q[0]+once:q[1]+once*Math.pow(1+r,12*(k+1))).toFixed(1)});return d};
- $('out').innerHTML=`<div class="card"><div class="hero">${$('item').value||'這筆消費'}在 ${y} 年後的真實價格<br><b>${fmt(real)}</b><br><span>帳面只花 ${fmt(booked)},真實價格是帳面的 <b style="font-size:inherit">${mult.toFixed(1)}</b> 倍;約等於 <b style="font-size:inherit">${(real/goal).toFixed(1)}</b> 份「${$('goalName').value||'目標'}」。</span></div>
- <div class="kpis"><div class="kpi"><small>C1 定期支出的機會成本 FV(不漲價)</small><b>${fmt(c1)}</b></div><div class="kpi"><small>C2 一次性消費的機會成本 FV</small><b>${fmt(c2)}</b></div><div class="kpi"><small>C3 含漲價的機會成本 FV</small><b>${fmt(c3)}</b></div><div class="kpi"><small>C4 未來總支出折現值 PV(不漲價)</small><b>${fmt(c4)}</b></div><div class="kpi"><small>C5 達成目標每月需省下 PMT</small><b>${fmt(c5)}</b><i>= 月支出的 ${pm>0?(c5/pm*100).toFixed(0):'—'}%</i></div></div></div>
- <div class="card"><h2>帳面累積支出 vs. 若改投資的累積價值</h2><svg viewBox="0 0 ${W} ${H}"><line x1="${p}" y1="${Y(0)}" x2="${W-10}" y2="${Y(0)}" stroke="var(--bd)"/><path d="${pts(0)}" fill="none" stroke="var(--mu)" stroke-width="2" stroke-dasharray="5 4"/><path d="${pts(1)}" fill="none" stroke="var(--ac)" stroke-width="3"/>
- <text x="${W-12}" y="${Y(real)-6}" font-size="11" fill="var(--ac)" text-anchor="end">投資價值 ${fmt(real)}</text><text x="${W-12}" y="${Y(booked)+14}" font-size="11" fill="var(--mu)" text-anchor="end">帳面支出 ${fmt(booked)}</text>
- <text x="${p}" y="${H-6}" font-size="11" fill="var(--mu)">今天</text><text x="${W-10}" y="${H-6}" font-size="11" fill="var(--mu)" text-anchor="end">${y} 年後</text></svg><p class="note">虛線:你實際花出去的錢;實線:同樣的錢改拿去投資的價值(含漲價與一次性消費)。</p></div>
- <div class="card f"><b>📐 計算說明:5 個核心計算</b><br>月利率 r = 年報酬率÷12;期數 n = 年數×12;月支出 PMT = 每次花費×每月次數;月底扣款。<br><br>
- <b>C1</b> FV = PMT·[(1+r)ⁿ−1]÷r = ${fmt(c1)}<br>Excel:=FV(r,n,-PMT,0)<br><br>
- <b>C2</b> FV = 一次性金額·(1+r)ⁿ = ${fmt(c2)}<br>Excel:=FV(r,n,0,-一次性金額)<br><br>
- <b>C3</b> 含漲價:第 k 年月支出 = PMT·(1+漲價率)^(k−1),逐月累積。網站用逐月迴圈算,Excel 用成長型年金公式驗算:PMT·s·(aʸ−(1+g)ʸ)÷(a−(1+g)),s=FV(r,12,-1,0),a=(1+r)¹² = ${fmt(c3)}<br><br>
- <b>C4</b> PV = PMT·[1−(1+r)^−n]÷r = ${fmt(c4)}<br>Excel:=PV(r,n,-PMT,0)<br><br>
- <b>C5</b> PMT = 目標·r÷[(1+r)ⁿ−1] = ${fmt(c5)}<br>Excel:=PMT(r,n,0,-目標)<br><br>
- 限制:報酬率固定不變;未考慮稅、手續費;消費有時帶來真實的快樂與價值,這個工具只是讓你「看見」代價,不是叫你不要花。</div>
- <p class="note">本工具為課堂試算與教育用途,不構成投資建議。</p>`}
+ const o={};F.forEach(k=>o[k]=v(k));o.N=Math.max(1,Math.round(o.N));
+ const P=plan(o),N=o.N;
+ let col,head,sub;
+ if(P.c1<0&&P.c2<0){col='var(--ok)';head='✅ 綁約划算';sub=`帳面省 ${fmt(-P.c1)},考慮時間價值後現值仍省 ${fmt(-P.c2)}。`}
+ else if(P.c1>=0&&P.c2>=0){col='var(--bad)';head='❌ 買空機 + 維持原方案較划算';sub=`綁約帳面多花 ${fmt(P.c1)},現值多花 ${fmt(P.c2)}。`}
+ else{col='var(--wr)';head='⚖️ 結果分歧';sub=`帳面差 ${fmt(P.c1)},但現值差 ${fmt(P.c2)}:要看你重視「總金額」還是「現金流」。`}
+ const W=600,H=230,p=44,ymax=Math.max(P.A,P.B)*1.06||1,ymin=Math.min(o.down,P.up)*0,X=m=>p+(W-p-10)*m/N,Y=a=>H-24-(H-40)*(a-ymin)/(ymax-ymin);
+ const line=(a,b)=>`M${X(0)},${Y(a)}L${X(N)},${Y(a+b*N)}`;
+ const be=(P.D!==0)?(P.dA-P.up)/(o.po-o.pn):null;
+ const beTxt=be!==null&&be>0&&be<=N?`累積現金流在第 ${be.toFixed(1)} 個月交叉(之後綁約開始比較貴或比較省)。`:'綁約期間內兩條線沒有交叉。';
+ $('out').innerHTML=`<div class="card"><div class="hero" style="--c:${col};background:var(--bg)">${head}<br><b class="big">${fmt(Math.abs(P.c1))}</b><br><span>${sub}</span></div>
+ <div class="two"><div class="plan">方案 A:綁約 ${N} 個月<b>${fmt(P.A)}</b>(自付 ${fmt(o.down)} − 折抵 ${fmt(o.tradeA)}) + 月付 ${fmt(o.pn)} × ${N}</div><div class="plan">方案 B:買空機 + 原方案<b>${fmt(P.B)}</b>(市價 ${fmt(o.price)} − 賣出舊機 ${fmt(o.trade)}) + 月付 ${fmt(o.po)} × ${N}</div></div>
+ <div class="kpis"><div class="kpi"><small>C1 名目價差 A − B(正=綁約較貴)</small><b>${fmt(P.c1)}</b></div><div class="kpi"><small>C2 現值價差 PV</small><b>${fmt(P.c2)}</b></div><div class="kpi"><small>C3 期末終值價差 FV</small><b>${fmt(P.c3)}</b></div><div class="kpi"><small>C4 綁約隱含年利率</small><b>${P.c4===null?'≤ 0%/不適用':(P.c4*100).toFixed(2)+'%'}</b></div><div class="kpi"><small>C5 綁約划算的實付現金上限(負數=0 元也較貴)</small><b>${fmt(P.c5)}</b></div></div></div>
+ <div class="card"><h2>累積現金流:綁約 vs. 買空機</h2><svg viewBox="0 0 ${W} ${H}"><line x1="${p}" y1="${Y(0)}" x2="${W-10}" y2="${Y(0)}" stroke="var(--bd)"/>
+ <path d="${line(P.dA,o.pn)}" fill="none" stroke="var(--ac)" stroke-width="3"/><path d="${line(P.up,o.po)}" fill="none" stroke="var(--mu)" stroke-width="2" stroke-dasharray="5 4"/>
+ <text x="${W-12}" y="${Y(P.A)-6}" font-size="11" fill="var(--ac)" text-anchor="end">A 綁約 ${fmt(P.A)}</text><text x="${W-12}" y="${Y(P.B)+14}" font-size="11" fill="var(--mu)" text-anchor="end">B 買空機 ${fmt(P.B)}</text>
+ <text x="${p}" y="${H-6}" font-size="11" fill="var(--mu)">第 0 月</text><text x="${W-10}" y="${H-6}" font-size="11" fill="var(--mu)" text-anchor="end">第 ${N} 月</text></svg><p class="note">${beTxt}</p></div>
+ <div class="card f"><b>📐 計算說明:5 個核心計算</b><br>r = 年報酬率÷12;N = 綁約月數;Δ = 新月付 − 原月付;買空機一次付 U = 市價 − 賣出舊機;綁約實付 S = MAX(0, 自付款 − 綁約折抵);融資額 F = U − S。<br>方案 A 總額 = S + 新月付×N;方案 B 總額 = U + 原月付×N。<br><br>
+ <b>C1</b> 名目價差 = A − B = ${fmt(P.c1)}<br>Excel:=(S+新月付*N)-(U+原月付*N)<br><br>
+ <b>C2</b> 現值價差 = (S − U) + Δ·[1−(1+r)^−N]÷r = ${fmt(P.c2)}<br>Excel:=(S-U)+PV(r,N,-Δ,0)<br><br>
+ <b>C3</b> 終值價差 = C2·(1+r)ᴺ = ${fmt(P.c3)}<br>Excel:=FV(r,N,0,-C2)<br><br>
+ <b>C4</b> 隱含年利率 = 12 × i,i 滿足 F = Δ·[1−(1+i)^−N]÷i = ${P.c4===null?'≤ 0% 或不適用':(P.c4*100).toFixed(2)+'%'}<br>Excel:=12*RATE(N,-Δ,F)(網站用二分法求解)<br><br>
+ <b>C5</b> 損益兩平實付現金 = U − Δ·[1−(1+r)^−N]÷r = ${fmt(P.c5)}(綁約實付 S 低於此值,綁約現值較省)<br>Excel:=U-PV(r,N,-Δ,0)<br><br>
+ 假設與限制:兩方案的門號服務(流量、通話、品質)相同;未計提前解約違約金、手機轉賣殘值、稅與優惠變動;資金報酬率固定;月底付款。示例數字為假設,非實際電信方案價格。</div>
+ <p class="note">本工具為課堂試算與教育用途,不構成消費或投資建議。</p>`}
 $('chips').innerHTML=Object.keys(PRE).map(k=>`<button class="chip" data-k="${k}">${LB[k]}</button>`).join('');
 $('chips').onclick=e=>{const k=e.target.dataset.k;if(k){F.forEach(f=>$(f).value=PRE[k][f]);calc()}};
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
-F.forEach(f=>$(f).value=PRE.tea[f]);calc();
+F.forEach(f=>$(f).value=PRE.a[f]);calc();
 </script>
 </body>
 </html>
