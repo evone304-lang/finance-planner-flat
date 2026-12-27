@@ -31,14 +31,14 @@ summary{cursor:pointer;font-weight:700;font-size:16px}svg{width:100%;height:auto
 <h1>🧋 消費的隱形價格</h1>
 <p class="sub">每一筆小花費,如果改拿去投資,幾年後值多少?算出它的「機會成本」,看見帳單看不到的真實價格。</p>
 <div class="card"><details open><summary>📖 第一次來?30 秒學會怎麼用</summary>
-<div class="steps"><div><b>1️⃣ 選一個消費習慣</b>點手搖飲、訂閱、外送、換手機,或自己輸入金額。</div><div><b>2️⃣ 設定時間與假設</b>想看幾年?如果這筆錢拿去投資,年報酬率多少?東西每年漲價多少?</div><div><b>3️⃣ 看真實價格</b>右邊會顯示含機會成本的總價、是帳面支出的幾倍,以及能換成幾份你設定的目標。</div><div><b>4️⃣ 拉一拉「少花」</b>只少花一部分,看長期差多少,再看要達成目標每月需省多少。</div></div>
+<div class="steps"><div><b>1️⃣ 選一個消費習慣</b>點手搖飲、訂閱、外送、手機綁約,或自己輸入金額。</div><div><b>2️⃣ 設定時間與假設</b>想看幾年?如果這筆錢拿去投資,年報酬率多少?東西每年漲價多少?</div><div><b>3️⃣ 看真實價格</b>右邊會顯示含機會成本的總價、是帳面支出的幾倍,以及能換成幾份你設定的目標。</div><div><b>4️⃣ 拉一拉「少花」</b>只少花一部分,看長期差多少,再看要達成目標每月需省多少。</div></div>
 <div class="steps"><div><b>FV 未來值</b>今天投入的錢,未來會長成多少。</div><div><b>PV 現值</b>未來要付的錢,折成今天的價值。</div><div><b>PMT 每期金額</b>每個月固定花出去(或存下來)的錢。</div><div><b>機會成本</b>花掉這筆錢,同時放棄的「拿去投資」的收益。</div></div></details></div>
 <div class="grid">
 <div>
 <div class="card"><h2>① 選擇消費習慣</h2><div class="chips" id="chips"></div>
 <label>項目名稱</label><input type="text" id="item">
 <div class="row"><div><label>每次花費(NT$)</label><input type="number" id="unit" min="0"></div><div><label>每月次數</label><input type="number" id="freq" min="0"></div></div>
-<label>一次性消費(NT$,例如買手機)</label><input type="number" id="once" min="0"></div>
+<label>一次性消費(NT$,例如手機自付款)</label><input type="number" id="once" min="0"></div>
 <div class="card"><h2>② 時間與假設</h2>
 <div class="row"><div><label>看幾年(整數)</label><input type="number" id="years" min="1" max="50"></div><div><label>投資年報酬率 %</label><input type="number" id="ret" min="0" max="30" step="0.1"></div></div>
 <label>每年漲價率 %(訂閱、物價)</label><input type="number" id="gr" min="0" max="30" step="0.1">
@@ -58,8 +58,8 @@ function PMTg(T,r,n){return r===0?T/n:T*r/(Math.pow(1+r,n)-1)}       // C5
 const PRE={tea:{item:'手搖飲',unit:60,freq:16,once:0,years:20,ret:5,gr:3,goal:60000,goalName:'一趟日本旅行'},
 sub:{item:'訂閱服務',unit:300,freq:2,once:0,years:10,ret:4,gr:5,goal:30000,goalName:'一台筆電'},
 food:{item:'外送',unit:150,freq:8,once:0,years:10,ret:5,gr:3,goal:60000,goalName:'一趟日本旅行'},
-phone:{item:'換手機',unit:0,freq:0,once:30000,years:10,ret:5,gr:0,goal:60000,goalName:'一趟日本旅行'}};
-const LB={tea:'🧋 手搖飲',sub:'📺 訂閱服務',food:'🍱 外送',phone:'📱 換手機'};
+phone:{item:'手機綁約(多付的月租)',unit:500,freq:1,once:5000,years:3,ret:5,gr:0,goal:60000,goalName:'一趟日本旅行'}};
+const LB={tea:'🧋 手搖飲',sub:'📺 訂閱服務',food:'🍱 外送',phone:'📱 手機綁約'};
 const F=['item','unit','freq','once','years','ret','gr','goal','goalName'];
 const fmt=n=>'NT$ '+Math.round(n).toLocaleString('zh-TW');const v=id=>parseFloat($(id).value)||0;
 function calc(){
